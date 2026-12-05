@@ -902,11 +902,17 @@
                 return;
             }
             const dataStr = JSON.stringify(songDatabase, null, 2);
+            const filename = `LyricalVault_Respaldo_${new Date().toISOString().split('T')[0]}.json`;
+            if (window.AndroidBridge && typeof window.AndroidBridge.saveBackup === 'function') {
+                window.AndroidBridge.saveBackup(dataStr, filename);
+                showCustomNotice("Selecciona dónde guardar tu respaldo.");
+                return;
+            }
             const blob = new Blob([dataStr], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `LyricalVault_Respaldo_${new Date().toISOString().split('T')[0]}.json`;
+            a.download = filename;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
